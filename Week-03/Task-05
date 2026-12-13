@@ -1,1 +1,308 @@
+# ============================================================
+#  BioSkillz CodeStart - Python Foundations | Batch 01
+#  TASK 05: Dictionaries & Sets (Session 05)
+# ============================================================
+#
+#  Name            : Sufyan Tariq
+#  GitHub username :
+#  Date            : 13 December 2026
+#
+#  BEFORE YOU START
+#  Practise the Session 05 examples and the Week 3 Reference
+#  Guide first. Try every question yourself before asking for
+#  help. Errors are part of learning!
+#
+#  HOW TO SUBMIT
+#  1. Write your code under each question in this file.
+#  2. Run the file in VS Code and make sure it works.
+#  3. Rename it to:  yourname_task_05.py   (no spaces)
+#                    e.g. ali_raza_task_05.py
+#  4. Upload it to your GitHub repository.
+#  5. Submit your GitHub link as instructed by the team.
+#
+#  DEADLINE: Friday, 4 December 2026, 9:00 PM (PKT)
+#
+#  TIP: Code shown inside comments (lines starting with #) does
+#  not run. To test it, copy it below and remove the #.
+# ============================================================
+
+
+# ############################################################
+#  PART A: SESSION EXERCISES (from the slides)
+# ############################################################
+
+# ------------------------------------------------------------
+# Exercise 1: Predict the output
+# ------------------------------------------------------------
+# 1)  d = {"a": 1, "b": 2}
+#     print(d["b"])
+#     My prediction: 2
+#
+# 2)  d = {"a": 1}
+#     print(d.get("z", 0))
+#     My prediction: 0
+#
+# 3)  d = {"x": 5}
+#     d["x"] = 9
+#     print(d)
+#     My prediction: {'x': 9}
+#
+# 4)  print(len({"a": 1, "a": 2}))
+#     My prediction: 1
+#
+# 5)  print(len({1, 2, 2, 3}))
+#     My prediction: 3
+#
+# 6)  print(sorted({1, 2} | {2, 3}))
+#     My prediction: [1, 2, 3]
+
+print("Exercise 1, check 1:")
+d = {"a": 1, "b": 2}
+print(d["b"])
+
+print("Exercise 1, check 2:")
+d = {"a": 1}
+print(d.get("z", 0))
+
+print("Exercise 1, check 3:")
+d = {"x": 5}
+d["x"] = 9
+print(d)
+
+print("Exercise 1, check 4:")
+print(len({"a": 1, "a": 2}))
+
+print("Exercise 1, check 5:")
+print(len({1, 2, 2, 3}))
+
+print("Exercise 1, check 6:")
+print(sorted({1, 2} | {2, 3}))
+
+
+# ------------------------------------------------------------
+# Exercise 2: Find and fix 4 bugs
+# ------------------------------------------------------------
+# This program should print Ali's marks, add Omar with 64,
+# print every name with its marks, and add 5 to a SET called
+# seen. It has 4 bugs.
+#
+#     marks = {"Ali": 72, "Sara": 95}
+#     print(marks["ali"])
+#     marks.append("Omar", 64)
+#
+#     for name, m in marks:
+#         print(name, m)
+#
+#     seen = {}
+#     seen.add(5)
+
+# Fixed program:
+marks = {"Ali": 72, "Sara": 95}
+print(marks["Ali"])  # Bug 1: the key is "Ali" with a capital A, not "ali"
+marks["Omar"] = 64  # Bug 2: dictionaries have no append(), assign with a key instead
+
+for name, m in marks.items():  # Bug 3: looping over a dictionary gives keys only, use .items() for pairs
+    print(name, m)
+
+seen = set()  # Bug 4: {} is an empty dictionary, an empty set is set()
+seen.add(5)
+print(seen)
+
+
+# ------------------------------------------------------------
+# Exercise 3: Word frequency counter
+# ------------------------------------------------------------
+#   1. Asks for a sentence
+#   2. Makes it lowercase and splits it into words
+#   3. Counts each word with a dictionary and .get()
+#   4. Prints each word and its count
+#   5. Prints how many UNIQUE words there are (use a set)
+# Bonus: also print the most common word.
+
+sentence = input("Sentence: ")
+words = sentence.lower().split()
+counts = {}
+
+for word in words:
+    counts[word] = counts.get(word, 0) + 1
+
+for word, count in counts.items():
+    print(word + ":", count)
+
+print("Unique words:", len(set(words)))
+
+# Bonus: the most common word
+most_common = max(counts, key=counts.get)
+print("Most common word:", most_common)
+
+
+# ############################################################
+#  PART B: TASKS
+# ############################################################
+
+# ------------------------------------------------------------
+# Task 1: Student dictionary
+# ------------------------------------------------------------
+# 1. Make a dictionary of 5 students and their marks.
+# 2. Add a 6th student.
+# 3. Update one student's marks.
+# 4. Delete one student (use del or pop).
+# 5. Print every student and marks using .items().
+# 6. Print the topper (name and marks) and the class average.
+
+students = {"Ali": 72, "Sara": 95, "Omar": 64, "Hina": 88, "Zara": 76}
+students["Bilal"] = 80  # add a 6th student
+students["Omar"] = 70  # update Omar's marks
+del students["Zara"]  # delete one student
+
+for name, student_marks in students.items():
+    print(name, student_marks)
+
+topper = max(students, key=students.get)
+print(f"Topper: {topper} ({students[topper]})")
+print("Average:", sum(students.values()) / len(students))
+
+
+# ------------------------------------------------------------
+# Task 2: Predict the output
+# ------------------------------------------------------------
+# 1)  d = {"a": 1, "b": 2}
+#     print(list(d.keys()))
+#     My prediction: ['a', 'b']
+#
+# 2)  d = {"a": 1}
+#     d["b"] = d.get("b", 0) + 1
+#     print(d)
+#     My prediction: {'a': 1, 'b': 1}
+#
+# 3)  print("a" in {"a": 1, "b": 2}, 1 in {"a": 1, "b": 2})
+#     My prediction: True False
+#
+# 4)  s = {3, 1, 3, 2}
+#     s.add(1)
+#     print(len(s))
+#     My prediction: 3
+#
+# 5)  print(sorted({1, 2, 3} & {2, 3, 4}))
+#     My prediction: [2, 3]
+#
+# 6)  student = {"name": "Ali", "marks": [72, 80]}
+#     print(student["marks"][1])
+#     My prediction: 80
+
+print("Task 2, check 1:")
+d = {"a": 1, "b": 2}
+print(list(d.keys()))
+
+print("Task 2, check 2:")
+d = {"a": 1}
+d["b"] = d.get("b", 0) + 1
+print(d)
+
+print("Task 2, check 3:")
+print("a" in {"a": 1, "b": 2}, 1 in {"a": 1, "b": 2})
+
+print("Task 2, check 4:")
+s = {3, 1, 3, 2}
+s.add(1)
+print(len(s))
+
+print("Task 2, check 5:")
+print(sorted({1, 2, 3} & {2, 3, 4}))
+
+print("Task 2, check 6:")
+student = {"name": "Ali", "marks": [72, 80]}
+print(student["marks"][1])
+
+
+# ------------------------------------------------------------
+# Task 3: Find and fix the bugs
+# ------------------------------------------------------------
+# This program should count how many times each fruit
+# appears, print the counts, and print the unique fruits
+# in sorted order. It has 4 bugs.
+#
+#     fruits = ["apple", "mango", "apple", "kiwi"]
+#     count = {}
+#     for f in fruits:
+#         count[f] = count[f] + 1
+#
+#     for fruit, n in count.item():
+#         print(fruit, n)
+#
+#     unique = set(fruits)
+#     print(unique[0])
+#     print(sorted(unique)
+
+# Fixed program:
+fruits = ["apple", "mango", "apple", "kiwi"]
+count = {}
+
+for f in fruits:
+    count[f] = count.get(f, 0) + 1  # Bug 1: count[f] does not exist the first time, use .get() with a default of 0
+
+for fruit, n in count.items():  # Bug 2: the method is .items(), not .item()
+    print(fruit, n)
+
+unique = set(fruits)
+# Bug 3: a set has no index, so unique[0] does not work, it was removed
+print(sorted(unique))  # Bug 4: the closing bracket was missing
+
+
+# ------------------------------------------------------------
+# Task 4: Phone book
+# ------------------------------------------------------------
+# Write a menu that repeats (while True):
+#   1. Add contact
+#   2. Search contact
+#   3. Delete contact
+#   4. Show all
+#   5. Quit
+
+phone_book = {}
+
+while True:
+    print("1) Add  2) Search  3) Delete  4) Show  5) Quit")
+    choice = input("Choose: ")
+
+    if choice == "1":
+        name = input("Name: ")
+        number = input("Number: ")
+        phone_book[name] = number
+    elif choice == "2":
+        name = input("Name: ")
+        print(phone_book.get(name, "Not found"))
+    elif choice == "3":
+        name = input("Name: ")
+        if name in phone_book:
+            del phone_book[name]
+            print("Deleted")
+        else:
+            print("Not found")
+    elif choice == "4":
+        for name, number in phone_book.items():
+            print(name, number)
+    elif choice == "5":
+        break
+    else:
+        print("Please choose 1, 2, 3, 4 or 5.")
+
+
+# ------------------------------------------------------------
+# Task 5: Your field
+# ------------------------------------------------------------
+# Option A: Base counter
+#   Ask for a DNA sequence. Count A, T, G and C with a
+#   dictionary and print each count.
+#   Example: ATGCAT -> {'A': 2, 'T': 2, 'G': 1, 'C': 1}
+
+# I chose this because my field is biotechnology.
+dna = input("Enter a DNA sequence: ").upper()
+base_counts = {"A": 0, "T": 0, "G": 0, "C": 0}
+
+for base in dna:
+    if base in base_counts:
+        base_counts[base] += 1
+
+print(base_counts)
 
